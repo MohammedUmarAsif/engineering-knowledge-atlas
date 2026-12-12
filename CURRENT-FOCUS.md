@@ -1,7 +1,6 @@
-# Current Focus: AI-Native Developer Interview
+# AI engineering reading guide
 
-**Target:** October 2026
-**Primary outcome:** explain and design production AI systems confidently, including failure analysis, security, evaluation, cost, and operational trade-offs.
+Follow a topic from its first explanation to a working example. Use the [practice questions](README.md#quick-practice) to decide what to revisit.
 
 ## Reading sequence
 
@@ -85,12 +84,3 @@
 - Privacy lifecycle, red-team rules, effect-level metrics, and purple teaming
 - NIST, OWASP, MITRE ATLAS, ISO/IEC 42001, and dated EU AI Act context
 - Detection, incident recovery, Game AI safety research, and policy mechanics
-
-## Time allocation until interview
-
-- 70% AI-native systems
-- 15% full-stack/backend production refresh
-- 10% interview explanations and design scenarios
-- 5% Game AI and Japanese continuity
-
-Do not begin a large new topic while a core AI system cannot yet be explained end to end.

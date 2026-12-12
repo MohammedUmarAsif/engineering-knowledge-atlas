@@ -1,4 +1,4 @@
-# Pathway 04: Game AI and PhD Research
+# Pathway 04: Game AI Research
 
 ## Progression
 
@@ -6,4 +6,4 @@ Search → adversarial search → MCTS → planning → behavior and utility sys
 
 ## Research readiness
 
-The pathway includes literature search, critical paper reading, hypothesis formulation, experimental design, statistical analysis, reproducibility, technical writing, and mapping potential Japanese laboratories.
+The pathway includes literature search, critical paper reading, hypothesis formulation, experimental design, statistical analysis, reproducibility, technical writing, and comparing the methods and limitations of related studies.

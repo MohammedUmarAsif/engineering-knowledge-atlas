@@ -1,102 +1,130 @@
 # Engineering Knowledge Atlas
 
-[![Validate knowledge atlas](https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/actions/workflows/validate.yml/badge.svg)](https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/actions/workflows/validate.yml)
-[![Latest release](https://img.shields.io/github/v/release/MohammedUmarAsif/engineering-knowledge-atlas?label=release)](https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/releases)
-[![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-1769aa.svg)](LICENSE.md)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-f5c542.svg)](LICENSE.md)
-[![Reviewed: 2026-08-27](https://img.shields.io/badge/reviewed-2026--08--27-4c8bf5.svg)](00-meta/quality-review.md)
+A source-backed guide to how AI systems work, where they fail and how to test them. I use it to revisit fundamentals, compare Python and C++ implementations, and turn research questions into small experiments.
 
-> A public, source-backed study system for learning AI engineering as a connected discipline: from model mechanics to retrieval, agents, production operations, security, system design, and research criticism.
+[Start from scratch](MASTER-ROADMAP.md) · [Choose a lesson](CURRENT-FOCUS.md) · [Test yourself](#quick-practice) · [Find sources](00-meta/academic-source-map.md)
 
-This is not a link dump or a collection to finish. It is the map I use to decide what I should understand next, what I can genuinely skip, and what I still cannot explain under pressure.
+## Find your starting point
 
-## Why I am building this
+**New to programming?** Begin with the [first exercises](MASTER-ROADMAP.md). If you already work with code, try the [diagnostic](START-HERE.md) and skip what you can explain without notes.
 
-My immediate goal is strong AI-native developer interview readiness by October 2026. I am preparing to design production systems, trace failures across layers, defend trade-offs, and say what evidence would change my decision instead of memorizing definitions.
+**Debugging a system?** Follow a document from [retrieval](knowledge/ai-engineering/03-document-intelligence-retrieval/README.md) to [answer evaluation](knowledge/ai-engineering/04-rag-systems-evaluation/README.md) or trace a request through the [production system map](knowledge/ai-engineering/06-production-ai-operations/system-map.md).
 
-My longer horizon connects full-stack engineering with C++ game development, Game AI research and a possible PhD in Japan. Japanese is a parallel long-term track. Keeping these goals in one atlas makes shared ideas (state, search, memory, uncertainty, distributed coordination, simulation, evaluation and human factors) visible instead of relearning them in isolation.
+**Reading a paper?** Pick a claim from the [agent research guide](knowledge/ai-engineering/05-agents-workflows-mcp/research-frontier.md). Write down the baseline, what changed and which result would make you reconsider the claim.
 
-The repository is evidence of a study process, not a substitute for shipped systems, experiments or credentials. Mastery must survive explanation, implementation, criticism and revision.
+## AI engineering path
 
-## At a glance
+1. [Foundations](knowledge/ai-engineering/01-foundations/README.md) · What fits in a model’s context window?
+2. [Model applications](knowledge/ai-engineering/02-model-application-engineering/README.md) · What should your application accept from a model?
+3. [Document retrieval](knowledge/ai-engineering/03-document-intelligence-retrieval/README.md) · Which passage should a search return?
+4. [Answer evaluation](knowledge/ai-engineering/04-rag-systems-evaluation/README.md) · Does the evidence support the answer?
+5. [Agents and workflows](knowledge/ai-engineering/05-agents-workflows-mcp/README.md) · When is a fixed sequence enough?
+6. [Production operations](knowledge/ai-engineering/06-production-ai-operations/README.md) · What happens when demand exceeds capacity?
+7. [Security and governance](knowledge/ai-engineering/07-ai-security-governance-red-teaming/README.md) · Who can approve an action?
 
-| Signal | Current evidence in v0.1.1 |
-|---|---|
-| AI-native progression | 7 completed modules from LLM foundations through production security and governance |
-| Maintained material | 110+ Markdown pages and 45,000+ words |
-| Source discipline | 66 catalogued curricula, standards, papers, official documentation sets and production repositories |
-| Implementation intuition | 6 paired Python/C++ examples covering contracts, retrieval, RAG, agents, admission control and effect policy |
-| Depth model | L0 orientation → L1 foundation → L2 application → L3 production → L4 senior judgment → L5 research |
-| Quality controls | Link, metadata, prerequisite-graph, navigation, manifest, Python and C++ checks locally and in CI |
-| Currency | Dated reviews; volatile tools, regulations and specifications are separated from durable mechanisms |
-
-## Inspect the reasoning, not the claims
-
-| If you want to assess… | Start here |
-|---|---|
-| End-to-end production reasoning | [Production AI system map](knowledge/ai-engineering/06-production-ai-operations/system-map.md) |
-| Workflow and agent architecture | [Deterministic workflows before open loops](knowledge/ai-engineering/05-agents-workflows-mcp/workflow-architecture.md) |
-| Evaluation discipline | [RAG evaluation science](knowledge/ai-engineering/04-rag-systems-evaluation/evaluation-science.md) |
-| Security boundaries | [System-specific AI threat modeling](knowledge/ai-engineering/07-ai-security-governance-red-teaming/threat-modeling.md) |
-| Research judgment | [Agents and multi-agent research frontier](knowledge/ai-engineering/05-agents-workflows-mcp/research-frontier.md) |
-| Language-level mechanics | [Python and C++ examples](examples/) and the [language policy](00-meta/language-and-code-policy.md) |
-
-## Current learning map
-
-| Track | Progression | Status |
-|---|---|---|
-| AI-native engineering | Foundations → model applications → document intelligence → RAG → agents/MCP → production operations → security/governance | **Modules 01–07 complete** |
-| AI system-design interviews | Requirements → architecture → capacity → failure diagnosis → trade-off defense | **Next** |
-| Full-stack product engineering | Browser → frontend → APIs → identity → data → queues/cache → cloud → observability/security | Scaffolded |
-| Game development | C++ systems → engine architecture → design → narrative → production | Long-term pathway scaffolded |
-| Game AI research | Classical game AI → learning agents → evaluation → experimental design → research questions | Long-term pathway scaffolded |
-| Japanese | Foundations → daily proficiency → professional and academic communication | Parallel pathway scaffolded |
-
-The [AI-native pathway](pathways/01-ai-native-developer/README.md) is the current priority. [CURRENT-FOCUS.md](CURRENT-FOCUS.md) is the live study queue; [MASTER-ROADMAP.md](MASTER-ROADMAP.md) keeps the other ambitions visible without letting them compete with the immediate goal.
-
-## How the atlas works
+<details>
+<summary>Open the visual study map</summary>
 
 ```mermaid
-flowchart LR
-    S[Standards, papers, official docs] --> L[Licensed source manifest]
-    L --> K[Canonical knowledge pages]
-    K --> P[Ordered pathways]
-    K --> D[Diagnostics and mastery defenses]
-    K --> X[Senior, production, interview and research lenses]
-    D --> N[Personal notes and revision]
-    X --> N
+flowchart TD
+    S["Start here"] --> A1["01 · Foundations"]
+    A1 --> A2["02 · Model applications"]
+    A2 --> A3["03 · Document retrieval"]
+    A3 --> A4["04 · Answer evaluation"]
+    A4 --> A5["05 · Agents and workflows"]
+    A5 --> A6["06 · Production operations"]
+    A6 --> A7["07 · Security and governance"]
+    A7 --> N["Record a finding"]
+    click S "https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/blob/main/START-HERE.md"
+    click A1 "https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/blob/main/knowledge/ai-engineering/01-foundations/README.md"
+    click A2 "https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/blob/main/knowledge/ai-engineering/02-model-application-engineering/README.md"
+    click A3 "https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/blob/main/knowledge/ai-engineering/03-document-intelligence-retrieval/README.md"
+    click A4 "https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/blob/main/knowledge/ai-engineering/04-rag-systems-evaluation/README.md"
+    click A5 "https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/blob/main/knowledge/ai-engineering/05-agents-workflows-mcp/README.md"
+    click A6 "https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/blob/main/knowledge/ai-engineering/06-production-ai-operations/README.md"
+    click A7 "https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/blob/main/knowledge/ai-engineering/07-ai-security-governance-red-teaming/README.md"
+    click N "https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/blob/main/notes/README.md"
 ```
 
-- **Pathways** are ordered playlists with an explicit current priority.
-- **Knowledge** holds one canonical explanation of each concept.
-- **Lenses** force the same concept through production, interview, senior and research questions.
-- **Library** records provenance, licensing and review dates; public availability alone never grants redistribution rights.
-- **Notes** are reserved for durable understanding in my own words.
-- **Examples** use Python first for immediate AI fluency and C++ where ownership, types and systems mechanics clarify the idea.
+</details>
 
-Every complete module must include prerequisites, an answer-aloud diagnostic, an explicit skip destination, mechanism, trade-offs, failure modes, production implications, misconceptions, current tools, primary sources, research questions and a mastery defense. See the [curriculum contract](00-meta/curriculum-standard.md), [teaching standard](00-meta/teaching-and-depth-standard.md) and [quality review](00-meta/quality-review.md).
+## Quick practice
 
-## Academic and professional benchmarking
+Pick one question. Predict the answer before opening it, then change one assumption and try again.
 
-The atlas is benchmarked against ACM/IEEE-CS/AAAI CS2023, IEEE SWEBOK, official specifications and selected current course material from Harvard, MIT and Oxford. Those references influence coverage, prerequisite structure and depth; they do **not** imply institutional affiliation, degree equivalence or completion of those universities' curricula.
+<details>
+<summary>01 · A request has room for 8,000 tokens. Can you send 7,600 and reserve 800 for the answer?</summary>
 
-The mapping is explicit and auditable in [Academic Benchmarks and Source Map](00-meta/academic-source-map.md). Foundation-level material establishes durable mechanisms, advanced material develops system integration and uncertainty, and research-level sections require criticism of evidence, limitations, ablations and open questions. “Research depth” is a mode of reasoning, not a credential label.
+No. The total is 8,400. With a shared limit, the input budget is 7,200 tokens, including instructions and any tool results. What happens if a tool adds another 500?
 
-## Begin or run locally
+[Review tokens and context](knowledge/ai-engineering/01-foundations/tokens-and-context.md)
 
-1. Read [START-HERE.md](START-HERE.md).
-2. Attempt each module diagnostic aloud before reading.
-3. Skip only when the explanation is precise without notes.
-4. Use the senior and production lenses before marking a concept understood.
+</details>
 
-For a searchable local site:
+<details>
+<summary>02 · A model returns valid JSON with a negative item count. Should the order go through?</summary>
 
-```bash
-python3 scripts/docs.py serve
-```
+For a purchase that requires at least one item, reject it. Parsing checks the format. The application must also enforce the business rule. Try adding a zero-count case to the [Python](examples/model-application-engineering/python/contracts.py) or [C++](examples/model-application-engineering/cpp/contracts.cpp) example.
 
-Then open `http://127.0.0.1:8000`. The repository also includes a focused [VS Code reading setup](00-meta/vscode-reading-setup.md).
+</details>
 
-## Licensing and contributions
+<details>
+<summary>03 · The right passage ranks fourth. The model sees only three. What do you test first?</summary>
 
-Original educational content is licensed under CC BY 4.0; code examples and scripts use the MIT License. Third-party sources retain their own terms. Corrections that improve accuracy, evidence, learning progression or failure analysis are welcome. See [LICENSE.md](LICENSE.md), [CONTRIBUTING.md](CONTRIBUTING.md) and the [source and copyright policy](00-meta/source-and-copyright-policy.md).
+Inspect the ranked results and the actual context sent to the model. Try including the fourth passage while keeping the question and model fixed. A better answer would suggest that evidence selection matters for this case.
+
+[Study retrieval](knowledge/ai-engineering/03-document-intelligence-retrieval/README.md)
+
+</details>
+
+<details>
+<summary>04 · A policy permits refunds within 30 days. Does it support a promise of free return shipping?</summary>
+
+No. The deadline and shipping cost are separate claims. Mark the shipping claim unsupported and look for a source that addresses fees.
+
+[Review evaluation methods](knowledge/ai-engineering/04-rag-systems-evaluation/evaluation-science.md)
+
+</details>
+
+<details>
+<summary>05 · Every invoice needs the same three checks. Where would an agent help?</summary>
+
+Start with a fixed workflow. Collect cases that need judgment, such as an ambiguous supplier name. Compare a proposed agent against manual review on those exceptions, including cost and incorrect approvals.
+
+[Compare workflow designs](knowledge/ai-engineering/05-agents-workflows-mcp/workflow-architecture.md)
+
+</details>
+
+<details>
+<summary>06 · A service receives 12 requests per second and finishes 10. How quickly does the queue grow?</summary>
+
+At constant rates with no drops, the backlog grows by 120 requests per minute. A queue buys time. Decide how long callers can wait and what to do when the queue fills.
+
+[Trace a production request](knowledge/ai-engineering/06-production-ai-operations/system-map.md)
+
+</details>
+
+<details>
+<summary>07 · A reviewer approves a report. The recipient changes. Is the approval still valid?</summary>
+
+If approval covered delivery to a specific recipient, the new destination needs a fresh decision. Record the approved content, destination and action together.
+
+[Review the threat model](knowledge/ai-engineering/07-ai-security-governance-red-teaming/threat-modeling.md)
+
+</details>
+
+## Keep a revision record
+
+Copy this line into a private notebook. Return to the question without opening your previous answer.
+
+> Topic · My prediction · What I observed · What I missed · Source · Next test
+
+For example, “Retrieval · I expected the model to miss the deadline · The deadline never reached the prompt · Check the retrieved text before changing the model.”
+
+[Note formats](notes/README.md) · [Source catalogue](library/manifests/resources.yml) · [Review record](00-meta/quality-review.md) · [Validation](https://github.com/MohammedUmarAsif/engineering-knowledge-atlas/actions/workflows/validate.yml)
+
+## Local reading and reuse
+
+With MkDocs and Material installed, run `python scripts/docs.py serve` and open `http://127.0.0.1:8000`.
+
+Original teaching material is available under CC BY 4.0. Code examples and scripts use MIT. Third-party sources retain their own terms. See the [licence](LICENSE.md) and [contribution guide](CONTRIBUTING.md).
